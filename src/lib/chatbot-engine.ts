@@ -199,6 +199,16 @@ export function processMessage(input: string): ChatResponse {
     return { text: getContactResponse() };
   }
 
+  // Design system
+  if (matchesAny(n, ['design system', 'design systems', 'component library', 'storybook', 'ui library'])) {
+    return { text: `Bikash specializes in **Design Systems**! At Metso, he helped build UI libraries with 100,000+ npm downloads. He currently owns the company-wide design system at Datadrivers Oy. His expertise includes React, Web Components, Storybook, and Tailwind CSS.` };
+  }
+
+  // Achievements / awards
+  if (matchesAny(n, ['achievement', 'achievements', 'award', 'accomplishment', 'recognition'])) {
+    return { text: `Notable achievements:\n\n• Shipped five tools end to end at Datadrivers\n• Helped build Metso component libraries with **100,000+ npm downloads**\n• Owns the company-wide design system at Datadrivers\n• Built ${projects.length} projects across various domains\n• Master's degree from Åbo Akademi University` };
+  }
+
   // About / Who
   if (matchesAny(n, ['who is', 'about', 'tell me about', 'introduce', 'summary', 'overview', 'background', 'bio'])) {
     return { text: getAboutResponse() };
@@ -213,16 +223,6 @@ export function processMessage(input: string): ChatResponse {
   const techResponse = getTechResponse(n);
   if (techResponse) {
     return { text: techResponse };
-  }
-
-  // Design system
-  if (matchesAny(n, ['design system', 'component library', 'storybook', 'ui library'])) {
-    return { text: `Bikash specializes in **Design Systems**! At Metso, he led the development of UI libraries achieving 100,000+ npm downloads and earned the Metso Innovation Award 2024. He currently architects enterprise-grade design systems at Datadrivers Oy. His expertise includes React, Web Components, Storybook, and Tailwind CSS.` };
-  }
-
-  // Achievements / awards
-  if (matchesAny(n, ['achievement', 'award', 'accomplishment', 'recognition'])) {
-    return { text: `Notable achievements:\n\n• **Metso Innovation Award 2024** for UI/UX standardization and scalability\n• Design system libraries with **100,000+ npm downloads**\n• Architected enterprise-grade design systems from the ground up\n• Built ${projects.length} projects across various domains\n• Holds ${certifications.length} professional certifications\n• Master's degree from Åbo Akademi University` };
   }
 
   // Fallback

@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { projects } from '../portfolio';
+import { education, experience, projects, skills } from '../portfolio';
+
+describe('profile information', () => {
+  it('reflects the LinkedIn profile experience and education', () => {
+    expect(experience[0].position).toBe('Software Engineer');
+    expect(experience[0].achievements).toContain('Shipped five tools end to end, from database schema and APIs to deployment');
+    expect(education[0].duration).toBe('2023 - 2026');
+    expect(education[0].achievements[0]).toContain('Completed a Master of Science');
+    expect(skills.find(group => group.category === 'AI Engineering')?.items).toContain('Codex');
+  });
+});
 
 describe('portfolio projects', () => {
   it('highlights a curated set of projects with two detailed case studies', () => {

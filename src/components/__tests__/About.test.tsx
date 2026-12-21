@@ -33,6 +33,13 @@ describe('About', () => {
     expect(screen.getByText(/my journey|my story/i)).toBeInTheDocument();
   });
 
+  it('shows the documented full-stack work and completed degree', () => {
+    customRender(<About />);
+
+    expect(screen.getByText(/shipped five tools end to end/i)).toBeInTheDocument();
+    expect(screen.getByText(/completed my master's in information technology/i)).toBeInTheDocument();
+  });
+
   it('renders what I value card', () => {
     customRender(<About />);
 

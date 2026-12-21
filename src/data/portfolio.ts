@@ -12,7 +12,7 @@ export const personalInfo = {
   name: "Bikash Ghimire",
   title: "Full Stack Product Engineer",
   tagline: "Enterprise design systems, product development, and AI-augmented engineering",
-  bio: "Full Stack Product Engineer with 4+ years of experience building production-ready applications, scalable frontend platforms, and enterprise design systems. Currently owning and architecting the company-wide design system at Datadrivers Oy.",
+  bio: "Full stack software engineer specializing in design systems and frontend platforms. At Datadrivers Oy, I own the company-wide design system and have delivered five tools end to end, from database schema and APIs to deployment.",
   location: "Helsinki Metropolitan Area, Finland",
   email: "bikashghimire2610@gmail.com",
   website: "https://bikashghimire.com",
@@ -25,14 +25,16 @@ export const experience = [
   {
     id: 1,
     company: "Datadrivers Oy · CAP-GROUP OY",
-    position: "Software Engineer / Design System / Product Development",
+    position: "Software Engineer",
     duration: "Mar 2025 - Present",
     location: "Helsinki, Finland",
     description: "Datadrivers Oy, part of CAP Group, builds large-scale digital platforms for driver training and logistics. I own and architect the enterprise design system used across multiple SaaS products, while contributing across the stack to modern React applications and legacy PHP-based platforms serving thousands of customers.",
     technologies: ["React", "TypeScript", "Tailwind CSS", "Web Components", "Storybook", "NestJS", "PHP", "PostgreSQL", "Azure DevOps", "GitLab", "CI/CD"],
     achievements: [
       "Own and architect the company-wide design system across multiple SaaS products",
-      "Established component architecture, theming, accessibility, testing, documentation, and adoption practices",
+      "Built and maintained a shared component platform with design tokens, accessibility, testing, Storybook, and CI/CD",
+      "Shipped five tools end to end, from database schema and APIs to deployment",
+      "Built a NestJS and PostgreSQL application with REST APIs and authentication for customers' daily operations",
       "Lead frontend R&D initiatives and author architecture decision records",
       "Drive adoption of agentic AI workflows for prototyping, implementation, testing, and documentation"
     ]
@@ -73,7 +75,7 @@ export const experience = [
     duration: "January 2022 - June 2022",
     location: "Helsinki, Finland",
     description: "Completed an intensive full-stack engineering program focused on React, TypeScript, Node.js, REST APIs, databases, testing, and Agile Git-based teamwork.",
-    technologies: ["React", "TypeScript", "Node.js", "REST APIs", "Databases", "Testing", "Agile"],
+    technologies: ["React", "TypeScript", "Node.js", "MongoDB", "SQL", "REST APIs", "Testing", "CI/CD", "Agile"],
     achievements: [
       "Completed six-month intensive full-stack program",
       "Built practical full-stack applications and APIs",
@@ -101,7 +103,7 @@ export const education = [
     id: 1,
     institution: "Åbo Akademi University",
     degree: "MSc, Information Technology (Software Engineering)",
-    duration: "2023 - April 2026",
+    duration: "2023 - 2026",
     location: "Finland",
     coursework: [
       "Artificial Intelligence",
@@ -120,8 +122,8 @@ export const education = [
       "Analytics for Industrial Internet",
     ],
     achievements: [
-      "Advanced studies in software engineering, AI, and reliable software construction",
-      "Focus on modern web technologies, cloud computing, and data science"
+      "Completed a Master of Science in Information Technology, specializing in software engineering",
+      "Published research on AI-driven design systems using Azure OpenAI"
     ]
   },
   {
@@ -404,6 +406,6 @@ export const skills = [
   },
   {
     category: "AI Engineering",
-    items: ["Agentic Coding Workflows", "Claude Code", "OpenCode", "GitHub Copilot", "Figma MCP", "Azure OpenAI"]
+    items: ["Agentic Coding Workflows", "Claude Code", "Codex", "OpenCode", "GitHub Copilot", "Figma MCP", "Azure OpenAI"]
   }
 ];

@@ -69,7 +69,7 @@ describe('Hero', () => {
     customRender(<Hero />);
 
     expect(
-      screen.getByText('I build reusable design systems and product interfaces that help teams deliver consistent experiences.'),
+      screen.getByText('I build design systems and full-stack applications, from reusable interfaces to APIs and deployment.'),
     ).toBeInTheDocument();
   });
 
