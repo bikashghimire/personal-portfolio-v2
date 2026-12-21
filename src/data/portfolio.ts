@@ -10,8 +10,8 @@ import omMuktinathDentalHomeImage from '@/assets/images/ommuktinathdentalhome.pn
 
 export const personalInfo = {
   name: "Bikash Ghimire",
-  title: "Full Stack Product Engineer",
-  tagline: "Enterprise design systems, product development, and AI-augmented engineering",
+  title: "Full Stack Developer",
+  tagline: "Design Systems & Frontend Platforms | React, TypeScript, Node.js, NestJS, PostgreSQL | AI-Augmented Engineering",
   bio: "Full stack software engineer specializing in design systems and frontend platforms. At Datadrivers Oy, I own the company-wide design system and have delivered five tools end to end, from database schema and APIs to deployment.",
   location: "Helsinki Metropolitan Area, Finland",
   email: "bikashghimire2610@gmail.com",

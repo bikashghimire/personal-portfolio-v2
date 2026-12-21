@@ -6,6 +6,7 @@ import LanguageToggle from '@/components/LanguageToggle';
 import { useTranslation } from '@/hooks/useTranslation';
 import { personalInfo } from '@/data/portfolio';
 import resumePdf from '@/assets/images/ghimire_bikash_cv.pdf';
+import { getScrollBehavior } from '@/lib/utils';
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -18,6 +19,7 @@ const Header: React.FC = () => {
       setIsScrolled(window.scrollY > 50);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -63,7 +65,7 @@ const Header: React.FC = () => {
     if (item.href.startsWith('#')) {
       const element = document.querySelector(item.href);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: getScrollBehavior() });
       }
       setIsMenuOpen(false);
       return;
@@ -84,10 +86,10 @@ const Header: React.FC = () => {
         />
       )}
       
-      <header className={`fixed top-0 right-0 w-full z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
+      <header className={`fixed top-0 right-0 w-full z-50 transition-[background-color,border-color,box-shadow] duration-300 ${!hasSolidHeader ? 'header-on-ink' : ''} ${
          hasSolidHeader
           ? 'bg-white dark:bg-[#14202f] border-b border-[#14202f]/15 dark:border-[#f5f1e8]/15 shadow-[0_8px_24px_rgba(20,32,47,0.08)]'
-          : 'bg-transparent bg-[#14202f] border-b border-[#f5f1e8]/10'
+          : 'bg-[#14202f] border-b border-[#f5f1e8]/10'
       }`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
@@ -100,7 +102,7 @@ const Header: React.FC = () => {
               if (window.location.hash) {
                 history.replaceState(null, '', window.location.pathname + window.location.search);
               }
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              window.scrollTo({ top: 0, behavior: getScrollBehavior() });
               setIsMenuOpen(false);
             }}
             className={`display-font text-xl sm:text-2xl font-bold transition-colors cursor-pointer ${hasSolidHeader ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'}`}
@@ -114,7 +116,7 @@ const Header: React.FC = () => {
               <button
                 key={item.label}
                 onClick={() => handleNavClick(item)}
-                className={`group mono-font text-[11px] uppercase tracking-[0.12em] relative px-3 py-2 rounded-full font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8f52b] ${isScrolled ? 'text-[#14202f] hover:bg-[#14202f] hover:text-[#f5f1e8] dark:text-[#f5f1e8] dark:hover:bg-[#f5f1e8] dark:hover:text-[#14202f]' : 'text-[#f5f1e8] hover:bg-[#d8f52b] hover:text-[#14202f]'}`}
+                 className={`group mono-font text-xs uppercase tracking-[0.08em] relative px-3 py-2 rounded-full font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 ${isScrolled ? 'focus-visible:ring-[#14202f] dark:focus-visible:ring-[#d8f52b] text-[#14202f] hover:bg-[#14202f] hover:text-[#f5f1e8] dark:text-[#f5f1e8] dark:hover:bg-[#f5f1e8] dark:hover:text-[#14202f]' : 'focus-visible:ring-[#d8f52b] text-[#f5f1e8] hover:bg-[#d8f52b] hover:text-[#14202f]'}`}
               >
                 {item.label}
                 <span className="absolute bottom-1 left-1/2 h-px w-0 -translate-x-1/2 bg-current transition-all duration-200 group-hover:w-1/2" aria-hidden="true" />
@@ -129,7 +131,7 @@ const Header: React.FC = () => {
             <div className="w-px h-6 bg-[#14202f]/20 dark:bg-[#f5f1e8]/20"></div>
              <Button asChild
                variant="outline"
-               className={`rounded-none px-4 py-2 border-[#d8f52b] bg-transparent hover:bg-[#d8f52b] hover:text-[#14202f] ${isScrolled ? 'text-[#14202f] dark:text-[#d8f52b]' : 'text-[#d8f52b]'}`}
+               className={`rounded-none px-4 py-2 border-[#d8f52b] bg-transparent hover:bg-[#d8f52b] hover:text-[#14202f] dark:hover:text-[#14202f] ${isScrolled ? 'text-[#14202f] dark:text-[#d8f52b]' : 'text-[#d8f52b]'}`}
              >
                <a href={resumePdf} download="ghimire_bikash_cv.pdf">Download Resume</a>
              </Button>
@@ -143,7 +145,7 @@ const Header: React.FC = () => {
                 variant="ghost" 
                 size="icon" 
                 asChild 
-                    className={`hidden 2xl:inline-flex hover:bg-[#d8f52b]/10 hover:text-[#d8f52b] border border-transparent hover:border-[#d8f52b]/40 rounded-full transition-colors ${isScrolled ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'}`}
+                    className={`hidden 2xl:inline-flex border border-transparent rounded-full transition-colors ${isScrolled ? 'text-[#14202f] hover:bg-[#14202f] hover:text-[#f5f1e8] dark:text-[#f5f1e8] dark:hover:bg-[#d8f52b] dark:hover:text-[#14202f]' : 'text-[#f5f1e8] hover:bg-[#d8f52b] hover:text-[#14202f]'}`}
               >
                 <a href={social.href} target={social.href.startsWith('mailto:') ? undefined : '_blank'} rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'} aria-label={social.label}>
                   <social.icon className="h-5 w-5" aria-hidden="true" />
@@ -160,7 +162,7 @@ const Header: React.FC = () => {
               variant="ghost"
               size="icon"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className={`hover:text-[#d8f52b] transition-colors w-10 h-10 flex items-center justify-center ${hasSolidHeader ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'}`}
+                className={`hover:text-[#14202f] dark:hover:text-[#14202f] transition-colors w-10 h-10 flex items-center justify-center ${hasSolidHeader ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'}`}
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
@@ -200,7 +202,7 @@ const Header: React.FC = () => {
                     variant="ghost" 
                     size="icon" 
                     asChild 
-                    className="text-[#f5f1e8] w-12 h-12 rounded-full hover:bg-[#f5f1e8]/10 hover:text-[#d8f52b] border border-transparent hover:border-[#f5f1e8]/20 transition-colors"
+                    className="text-[#f5f1e8] w-12 h-12 rounded-full hover:bg-[#f5f1e8]/10 hover:text-[#d8f52b] focus-visible:ring-[#d8f52b] border border-transparent hover:border-[#f5f1e8]/20 transition-colors"
                   >
                     <a 
                       href={social.href} 

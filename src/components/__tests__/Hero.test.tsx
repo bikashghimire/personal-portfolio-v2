@@ -21,7 +21,7 @@ describe('Hero', () => {
     customRender(<Hero />);
 
     expect(screen.getByText('Bikash Ghimire')).toBeInTheDocument();
-    expect(screen.getByText('Full Stack Product Engineer')).toBeInTheDocument();
+    expect(screen.getByText('Full Stack Developer')).toBeInTheDocument();
   });
 
   it('renders location badge', () => {
@@ -38,6 +38,9 @@ describe('Hero', () => {
     expect(
       screen.getByText('I build design systems and full-stack applications, from reusable interfaces to APIs and deployment.'),
     ).toBeInTheDocument();
+    expect(screen.getByText(/Design Systems & Frontend Platforms/)).toHaveTextContent('React, TypeScript, Node.js, NestJS, PostgreSQL');
+    expect(screen.getByText(/Design Systems & Frontend Platforms/)).toHaveTextContent('AI-Augmented Engineering');
+    expect(screen.queryByText('TOKENS')).not.toBeInTheDocument();
   });
 
   it('renders CTA buttons', () => {
@@ -70,6 +73,23 @@ describe('Hero', () => {
 
     expect(scrollIntoViewSpy.mock.instances[0]).toBe(projectsSection);
     document.body.removeChild(projectsSection);
+  });
+
+  it('avoids smooth scrolling when reduced motion is requested', async () => {
+    const user = userEvent.setup();
+    const scrollIntoViewSpy = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoViewSpy;
+    const media = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
+    const projectsSection = document.createElement('div');
+    projectsSection.id = 'projects';
+    document.body.appendChild(projectsSection);
+
+    customRender(<Hero />);
+    await user.click(screen.getByRole('button', { name: 'View selected work' }));
+
+    expect(scrollIntoViewSpy).toHaveBeenCalledWith({ behavior: 'auto' });
+    projectsSection.remove();
+    media.mockRestore();
   });
 
   it('renders a downloadable resume link', () => {

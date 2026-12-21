@@ -76,6 +76,8 @@ describe('Projects', () => {
     customRender(<Projects />);
 
     expect(screen.getByRole('button', { name: /all projects/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /all projects/i })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'React' })).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('renders featured projects', () => {
@@ -115,6 +117,8 @@ describe('Projects', () => {
     const reactFilter = screen.queryByRole('button', { name: 'React' });
     if (reactFilter) {
       await user.click(reactFilter);
+      expect(reactFilter).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getByRole('button', { name: /all projects/i })).toHaveAttribute('aria-pressed', 'false');
       
       await waitFor(() => {
         const featuredProjects = screen.getAllByText('Featured Project');
@@ -239,6 +243,16 @@ describe('Projects', () => {
         expect(anchor).toHaveAttribute('target', '_blank');
         expect(anchor).toHaveAttribute('rel', 'noopener noreferrer');
       }
+    });
+  });
+
+  it('uses the secondary foreground when project controls are hovered', () => {
+    customRender(<Projects />);
+
+    expect(screen.getByRole('button', { name: 'Case Study' })).toHaveClass('hover:text-secondary-foreground');
+    expect(screen.getByRole('button', { name: 'Project Details' })).toHaveClass('hover:text-secondary-foreground');
+    screen.getAllByRole('link', { name: 'Code' }).forEach((link) => {
+      expect(link).toHaveClass('hover:text-secondary-foreground');
     });
   });
 });

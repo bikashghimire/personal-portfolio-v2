@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Code, Database, Cloud, Palette, Cpu, Globe } from 'lucide-react';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface Skill {
   name: string;
@@ -42,6 +43,20 @@ const categories = [
 
 const Skills: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('frontend');
+  const { t } = useTranslation();
+
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex = index;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % categories.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + categories.length) % categories.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = categories.length - 1;
+    else return;
+
+    event.preventDefault();
+    setActiveCategory(categories[nextIndex].id);
+    document.getElementById(`skill-tab-${categories[nextIndex].id}`)?.focus();
+  };
 
   return (
     <section id="skills" className="py-20 sm:py-24 lg:py-32 paper-section">
@@ -63,25 +78,23 @@ const Skills: React.FC = () => {
           {/* Skills Tabs */}
           <div className="w-full">
             {/* Tab Navigation */}
-            <div className="grid w-full grid-cols-2 lg:grid-cols-4 mb-12 sm:mb-16 bg-card border border-border p-2 rounded-2xl shadow-sm">
-              {categories.map((category) => (
+            <div role="tablist" aria-label={t('a11y.skillCategories')} className="grid w-full grid-cols-2 lg:grid-cols-4 mb-12 sm:mb-16 bg-card border border-border p-2 rounded-2xl shadow-sm">
+              {categories.map((category, index) => (
                 <button
                   key={category.id}
+                  id={`skill-tab-${category.id}`}
+                  type="button"
                   onClick={() => setActiveCategory(category.id)}
                   className={`flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-3.5 text-sm sm:text-base rounded-xl transition-colors duration-200 font-semibold border ${
                     activeCategory === category.id
                       ? 'bg-primary text-primary-foreground border-primary'
                       : 'bg-transparent text-foreground border-transparent hover:bg-secondary hover:border-border'
                   }`}
-                  aria-pressed={activeCategory === category.id}
+                  aria-selected={activeCategory === category.id}
+                  aria-controls={`skill-panel-${category.id}`}
                   role="tab"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActiveCategory(category.id);
-                    }
-                  }}
+                  tabIndex={activeCategory === category.id ? 0 : -1}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
                 >
                   <div className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7">
                     {category.icon}
@@ -93,7 +106,7 @@ const Skills: React.FC = () => {
             
             {/* Tab Content */}
             {categories.map((category) => (
-              <div key={category.id} className={activeCategory === category.id ? 'block' : 'hidden'}>
+              <div key={category.id} id={`skill-panel-${category.id}`} role="tabpanel" aria-labelledby={`skill-tab-${category.id}`} tabIndex={0} hidden={activeCategory !== category.id} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
                 <Card className="border border-border bg-card shadow-xl rounded-3xl overflow-hidden">
                   <CardContent className="p-8 sm:p-10 lg:p-12">
                     <div className="flex items-center gap-4 mb-8">

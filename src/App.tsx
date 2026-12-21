@@ -15,7 +15,14 @@ import Chatbot from './components/Chatbot';
 import SEO from './components/SEO';
 import { Button } from '@/components/ui/button';
 import { ArrowUp } from 'lucide-react';
+import { useTranslation } from '@/hooks/useTranslation';
+import { getScrollBehavior } from '@/lib/utils';
 import './App.css';
+
+function SkipLink() {
+  const { t } = useTranslation();
+  return <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:font-semibold focus:text-primary-foreground">{t('a11y.skipToContent')}</a>;
+}
 
 function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -31,7 +38,7 @@ function App() {
   }, []);
 
   const handleScrollTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: getScrollBehavior() });
   };
 
   // Inject Plausible analytics (domain from current host)
@@ -53,8 +60,9 @@ function App() {
       <ThemeProvider defaultTheme="dark" storageKey="portfolio-theme">
         <div className="min-h-screen bg-background transition-colors duration-300">
           <SEO />
+          <SkipLink />
           <Header />
-          <main>
+          <main id="main-content" tabIndex={-1}>
             <Hero />
             <Projects />
             <Skills />

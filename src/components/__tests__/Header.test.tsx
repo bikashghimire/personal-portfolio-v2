@@ -38,9 +38,10 @@ describe('Header', () => {
   it('shows scrolled state when window is scrolled', async () => {
     customRender(<Header />);
 
-    // Initially header should be transparent
+    // The header has its own dark surface over the hero.
     const header = screen.getByRole('banner');
-    expect(header).toHaveClass('bg-transparent');
+    expect(header).toHaveClass('bg-[#14202f]');
+    expect(header).not.toHaveClass('bg-transparent');
 
     // Simulate scroll
     act(() => {
@@ -55,6 +56,26 @@ describe('Header', () => {
     await waitFor(() => {
       expect(header).toHaveClass('bg-white');
     });
+  });
+
+  it('uses the scrolled appearance when mounted below the top of the page', () => {
+    window.scrollY = 100;
+    customRender(<Header />);
+
+    expect(screen.getByRole('banner')).toHaveClass('bg-white');
+  });
+
+  it('keeps header controls readable on their dark-mode hover backgrounds', () => {
+    window.scrollY = 100;
+    customRender(<Header />);
+
+    screen.getAllByRole('button', { name: 'Switch to Finnish', hidden: true }).forEach((button) => {
+      expect(button).toHaveClass('dark:hover:text-[#14202f]');
+    });
+    screen.getAllByRole('button', { name: 'Toggle theme', hidden: true }).forEach((button) => {
+      expect(button).toHaveClass('dark:hover:text-accent-foreground');
+    });
+    expect(screen.getByText('Download Resume').closest('a')).toHaveClass('dark:hover:text-[#14202f]');
   });
 
   it('opens and closes mobile menu', async () => {

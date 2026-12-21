@@ -13,6 +13,15 @@ export const LanguageContext = createContext<LanguageContextType | undefined>(un
 // Translation strings
 const translations = {
   en: {
+    'a11y.skipToContent': 'Skip to main content',
+    'a11y.skillCategories': 'Skill categories',
+    'a11y.openChat': 'Open chat',
+    'a11y.closeChat': 'Close chat',
+    'a11y.closeChatWindow': 'Close chat window',
+    'a11y.chatInput': 'Ask about Bikash',
+    'a11y.sendMessage': 'Send message',
+    'a11y.switchToFinnish': 'Switch to Finnish',
+    'a11y.switchToEnglish': 'Switch to English',
     // Navigation translations
     'nav.about': 'About',
     'nav.experience': 'Experience', 
@@ -71,6 +80,15 @@ const translations = {
     'footer.using': 'using React & Tailwind CSS',
   },
   fi: {
+    'a11y.skipToContent': 'Siirry pääsisältöön',
+    'a11y.skillCategories': 'Taitokategoriat',
+    'a11y.openChat': 'Avaa keskustelu',
+    'a11y.closeChat': 'Sulje keskustelu',
+    'a11y.closeChatWindow': 'Sulje keskusteluikkuna',
+    'a11y.chatInput': 'Kysy Bikashista',
+    'a11y.sendMessage': 'Lähetä viesti',
+    'a11y.switchToFinnish': 'Vaihda suomeksi',
+    'a11y.switchToEnglish': 'Vaihda englanniksi',
     // Navigation translations
     'nav.about': 'Tietoja',
     'nav.experience': 'Kokemus',

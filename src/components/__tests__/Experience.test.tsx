@@ -27,6 +27,12 @@ describe('Experience', () => {
     expect(screen.getByText(/five years of growth/i)).toBeInTheDocument();
   });
 
+  it('uses the fixed ink surface for its light text in either theme', () => {
+    customRender(<Experience />);
+
+    expect(screen.getByRole('heading', { name: 'Professional Journey' }).closest('section')).toHaveClass('ink-section');
+  });
+
   it('renders experience items', () => {
     customRender(<Experience />);
 

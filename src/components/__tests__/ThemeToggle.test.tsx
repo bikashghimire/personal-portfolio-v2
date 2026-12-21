@@ -31,6 +31,15 @@ describe('ThemeToggle', () => {
     });
   });
 
+  it('pairs the selected theme background with its matching foreground', async () => {
+    const user = userEvent.setup();
+    customRender(<ThemeToggle />);
+
+    await user.click(screen.getByRole('button', { name: /toggle theme/i }));
+
+    expect(screen.getByRole('menuitem', { name: 'Dark' })).toHaveClass('bg-accent', 'text-accent-foreground');
+  });
+
   it('changes theme to light when light option is clicked', async () => {
     const user = userEvent.setup();
     customRender(<ThemeToggle />);
@@ -47,6 +56,8 @@ describe('ThemeToggle', () => {
 
     await waitFor(() => {
       expect(localStorage.getItem('portfolio-theme')).toBe('light');
+      expect(document.documentElement).toHaveClass('light');
+      expect(document.documentElement).not.toHaveClass('dark');
     });
   });
 
@@ -66,6 +77,8 @@ describe('ThemeToggle', () => {
 
     await waitFor(() => {
       expect(localStorage.getItem('portfolio-theme')).toBe('dark');
+      expect(document.documentElement).toHaveClass('dark');
+      expect(document.documentElement).not.toHaveClass('light');
     });
   });
 

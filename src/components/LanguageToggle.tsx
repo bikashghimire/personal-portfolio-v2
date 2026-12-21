@@ -7,7 +7,7 @@ type LanguageToggleProps = {
 };
 
 const LanguageToggle: React.FC<LanguageToggleProps> = ({ className }) => {
-  const { language, setLanguage } = useTranslation();
+  const { language, setLanguage, t } = useTranslation();
 
   const toggleLanguage = () => {
     setLanguage(language === 'en' ? 'fi' : 'en');
@@ -18,7 +18,8 @@ const LanguageToggle: React.FC<LanguageToggleProps> = ({ className }) => {
       variant="outline"
       size="sm"
       onClick={toggleLanguage}
-      className={`text-xs font-medium border-[#d8f52b] bg-transparent hover:bg-[#d8f52b] hover:text-[#14202f] ${className ?? 'text-foreground'}`}
+      aria-label={language === 'en' ? t('a11y.switchToFinnish') : t('a11y.switchToEnglish')}
+      className={`text-xs font-medium border-[#d8f52b] bg-transparent hover:bg-[#d8f52b] hover:text-[#14202f] dark:hover:text-[#14202f] ${className ?? 'text-foreground'}`}
     >
       {language === 'en' ? 'FI' : 'EN'}
     </Button>

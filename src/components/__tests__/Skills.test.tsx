@@ -19,6 +19,20 @@ describe('Skills', () => {
     expect(screen.getByRole('tab', { name: /backend/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /database/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /cloud/i })).toBeInTheDocument();
+    expect(screen.getByRole('tablist', { name: /skill categories/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /frontend/i })).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('moves between tabs with arrow keys', async () => {
+    const user = userEvent.setup();
+    customRender(<Skills />);
+
+    screen.getByRole('tab', { name: /frontend/i }).focus();
+    await user.keyboard('{ArrowRight}');
+
+    expect(screen.getByRole('tab', { name: /backend/i })).toHaveFocus();
+    expect(screen.getByRole('tab', { name: /backend/i })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tabpanel', { name: /backend/i })).toBeVisible();
   });
 
   it('shows frontend skills by default', () => {

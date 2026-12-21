@@ -79,6 +79,13 @@ describe('App', () => {
     expect(screen.getByTestId('hero').nextElementSibling).toBe(screen.getByTestId('projects'));
   });
 
+  it('provides a skip link to the main content', () => {
+    render(<App />);
+
+    expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute('href', '#main-content');
+    expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
+  });
+
   it('shows scroll to top button when scrolled down', async () => {
     render(<App />);
 

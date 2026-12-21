@@ -2,7 +2,8 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { MessageCircle, X, Send, Bot, User, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { processMessage, getSuggestedQuestions } from '@/lib/chatbot-engine';
-import { cn } from '@/lib/utils';
+import { cn, getScrollBehavior } from '@/lib/utils';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface Message {
   id: string;
@@ -19,16 +20,18 @@ const INITIAL_MESSAGE: Message = {
 };
 
 export default function Chatbot() {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const responseTimerRef = useRef<number | null>(null);
 
   const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: getScrollBehavior() });
   }, []);
 
   useEffect(() => {
@@ -37,7 +40,8 @@ export default function Chatbot() {
 
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100);
+      const timer = window.setTimeout(() => inputRef.current?.focus(), 100);
+      return () => window.clearTimeout(timer);
     }
   }, [isOpen]);
 
@@ -84,11 +88,17 @@ export default function Chatbot() {
 
   const showSuggestions = messages.length <= 1;
 
+  const closeChat = () => {
+    setIsOpen(false);
+    toggleRef.current?.focus();
+  };
+
   return (
     <>
       {/* Chat Toggle Button */}
       <div className="fixed bottom-6 left-6 z-50">
         <Button
+          ref={toggleRef}
           onClick={() => setIsOpen(!isOpen)}
           className={cn(
             'h-14 w-14 rounded-full p-0 shadow-lg transition-all duration-300 border border-border',
@@ -96,7 +106,9 @@ export default function Chatbot() {
               ? 'bg-destructive hover:bg-destructive/90 text-destructive-foreground'
               : 'bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground'
           )}
-          aria-label={isOpen ? 'Close chat' : 'Open chat'}
+          aria-label={isOpen ? t('a11y.closeChat') : t('a11y.openChat')}
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? 'portfolio-chat' : undefined}
         >
           {isOpen ? (
             <X className="h-6 w-6" />
@@ -116,7 +128,7 @@ export default function Chatbot() {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-24 left-6 z-50 w-[360px] max-w-[calc(100vw-3rem)] animate-in slide-in-from-bottom-5 fade-in duration-300">
+        <div id="portfolio-chat" className="fixed bottom-24 left-6 z-50 w-[360px] max-w-[calc(100vw-3rem)] animate-in slide-in-from-bottom-5 fade-in duration-300">
           <div className="flex flex-col h-[500px] max-h-[70vh] rounded-2xl border border-border bg-background shadow-2xl overflow-hidden">
             {/* Header */}
             <div className="flex items-center gap-3 px-4 py-3 bg-primary text-primary-foreground">
@@ -130,7 +142,8 @@ export default function Chatbot() {
               <Button
                 variant="ghost"
                 size="icon"
-                onClick={() => setIsOpen(false)}
+                onClick={closeChat}
+                aria-label={t('a11y.closeChatWindow')}
                 className="h-8 w-8 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground"
               >
                 <X className="h-4 w-4" />
@@ -216,6 +229,7 @@ export default function Chatbot() {
                 <input
                   ref={inputRef}
                   type="text"
+                  aria-label={t('a11y.chatInput')}
                   value={input}
                   onChange={e => setInput(e.target.value)}
                   placeholder="Ask about Bikash..."
@@ -224,6 +238,7 @@ export default function Chatbot() {
                 />
                 <Button
                   type="submit"
+                  aria-label={t('a11y.sendMessage')}
                   size="icon"
                   disabled={!input.trim() || isTyping}
                   className="h-9 w-9 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground flex-shrink-0"

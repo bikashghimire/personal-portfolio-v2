@@ -79,7 +79,7 @@ const Projects: React.FC = () => {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search projects, tech, descriptions"
                 aria-label="Search projects"
-                className="w-full rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#d8f52b]"
+                className="w-full rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -88,7 +88,7 @@ const Projects: React.FC = () => {
                 id="sortBy"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'featured' | 'title' | 'tech')}
-                 className="flex-1 rounded-xl border border-border bg-background text-foreground px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#d8f52b] hover:bg-secondary sm:flex-none"
+                 className="flex-1 rounded-xl border border-border bg-background text-foreground px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring hover:bg-secondary sm:flex-none"
               >
                 <option value="featured">Featured</option>
                 <option value="title">Title A–Z</option>
@@ -102,6 +102,7 @@ const Projects: React.FC = () => {
               variant={activeFilter === 'all' ? 'default' : 'outline'}
               size="sm"
               onClick={() => setActiveFilter('all')}
+              aria-pressed={activeFilter === 'all'}
                className={`flex items-center gap-2 rounded-full ${activeFilter === 'all' ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-border text-muted-foreground hover:bg-secondary hover:text-foreground'}`}
             >
               <Filter className="h-4 w-4" />
@@ -113,6 +114,7 @@ const Projects: React.FC = () => {
                 variant={activeFilter === tech ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setActiveFilter(tech)}
+                aria-pressed={activeFilter === tech}
                  className={`rounded-full transition-colors duration-200 ${activeFilter === tech ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-border text-muted-foreground hover:bg-secondary hover:text-foreground'}`}
               >
                 {tech}
@@ -142,7 +144,7 @@ const Projects: React.FC = () => {
                         loading="lazy" decoding="async"
                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                       />
-                         <Badge className="absolute top-4 right-4 bg-[#d8f52b] text-[#14202f] border-0 rounded-full mono-font text-[10px] uppercase">
+                         <Badge className="absolute top-4 right-4 bg-[#d8f52b] text-[#14202f] hover:bg-[#d8f52b] border-0 rounded-full mono-font text-xs uppercase">
                         <Star className="h-3 w-3 mr-1" />
                         Featured
                       </Badge>
@@ -175,7 +177,7 @@ const Projects: React.FC = () => {
                           size="sm"
                           variant="outline" 
                           asChild 
-                           className="flex-1 py-2.5 px-4 border-border text-foreground hover:bg-secondary rounded-none group/btn"
+                           className="flex-1 py-2.5 px-4 border-border text-foreground hover:bg-secondary hover:text-secondary-foreground rounded-none group/btn"
                         >
                           <a href={project.github} target="_blank" rel="noopener noreferrer">
                             <Github className="h-4 w-4 mr-2 group-hover/btn:animate-pulse" />
@@ -199,7 +201,7 @@ const Projects: React.FC = () => {
                            caseStudyTriggerRef.current = event.currentTarget;
                            setOpenCaseStudyId(project.id);
                          }}
-                         className="py-2.5 px-4 border-border text-foreground hover:bg-secondary rounded-none"
+                         className="py-2.5 px-4 border-border text-foreground hover:bg-secondary hover:text-secondary-foreground rounded-none"
                       >
                         {project.caseStudy ? 'Case Study' : 'Project Details'}
                        </Button>
@@ -261,7 +263,7 @@ const Projects: React.FC = () => {
                           size="sm"
                           variant="outline" 
                           asChild 
-                          className="flex-1 py-2.5 px-4 text-xs border-border text-foreground hover:bg-secondary rounded-none group/btn"
+                          className="flex-1 py-2.5 px-4 text-xs border-border text-foreground hover:bg-secondary hover:text-secondary-foreground rounded-none group/btn"
                         >
                           <a href={project.github} target="_blank" rel="noopener noreferrer">
                             <Github className="h-3 w-3 mr-1 group-hover/btn:animate-pulse" />
@@ -285,7 +287,7 @@ const Projects: React.FC = () => {
                             caseStudyTriggerRef.current = event.currentTarget;
                             setOpenCaseStudyId(project.id);
                           }}
-                          className="py-2 px-3 text-xs border-border text-foreground hover:bg-secondary rounded-none"
+                          className="py-2 px-3 text-xs border-border text-foreground hover:bg-secondary hover:text-secondary-foreground rounded-none"
                         >
                           {project.caseStudy ? 'Case Study' : 'Project Details'}
                         </Button>
@@ -302,7 +304,7 @@ const Projects: React.FC = () => {
                <h3 className="text-2xl font-bold text-foreground mb-4">
                 No projects found for "{activeFilter}"
               </h3>
-               <Button onClick={() => setActiveFilter('all')} variant="outline" className="border-border text-foreground hover:bg-secondary">
+               <Button onClick={() => setActiveFilter('all')} variant="outline" className="border-border text-foreground hover:bg-secondary hover:text-secondary-foreground">
                 View All Projects
               </Button>
             </div>
