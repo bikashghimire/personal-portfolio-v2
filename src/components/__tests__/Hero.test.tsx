@@ -15,39 +15,6 @@ global.fetch = vi.fn();
 describe('Hero', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    
-    // Mock window dimensions
-    Object.defineProperty(window, 'innerWidth', {
-      writable: true,
-      configurable: true,
-      value: 1024,
-    });
-    Object.defineProperty(window, 'innerHeight', {
-      writable: true,
-      configurable: true,
-      value: 768,
-    });
-    
-    // Mock requestAnimationFrame to prevent infinite loops - just return an id without calling
-    let rafId = 0;
-    global.requestAnimationFrame = vi.fn(() => {
-      return ++rafId;
-    });
-    global.cancelAnimationFrame = vi.fn();
-    
-    // Mock canvas methods
-    HTMLCanvasElement.prototype.getContext = vi.fn((contextId?: string) => {
-      if (contextId === '2d') {
-        return {
-          clearRect: vi.fn(),
-          beginPath: vi.fn(),
-          arc: vi.fn(),
-          fill: vi.fn(),
-          fillStyle: '',
-        } as unknown as CanvasRenderingContext2D;
-      }
-      return null;
-    }) as typeof HTMLCanvasElement.prototype.getContext;
   });
 
   it('renders hero section with name and title', () => {
@@ -116,11 +83,9 @@ describe('Hero', () => {
     expect(screen.getByRole('button', { name: 'Scroll to selected work' })).toBeInTheDocument();
   });
 
-  it('initializes canvas animation', () => {
-    const getContextSpy = vi.spyOn(HTMLCanvasElement.prototype, 'getContext');
+  it('keeps the decorative system illustration out of the accessibility tree', () => {
+    const { container } = customRender(<Hero />);
 
-    customRender(<Hero />);
-
-    expect(getContextSpy).toHaveBeenCalledWith('2d');
+    expect(container.querySelector('.system-graphic')).toHaveAttribute('aria-hidden', 'true');
   });
 });

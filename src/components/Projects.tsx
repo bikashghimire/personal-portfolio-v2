@@ -64,7 +64,7 @@ const Projects: React.FC = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           {/* Section header */}
-          <div className="mb-16 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div className="mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 sm:mb-16">
             <div><p className="section-kicker mb-4">Selected signals</p><h2 className="display-font text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.06em] text-foreground">
               Featured Work
             </h2></div><p className="text-base sm:text-lg text-muted-foreground max-w-md lg:text-right">
@@ -72,14 +72,14 @@ const Projects: React.FC = () => {
             </p>
           </div>
           {/* Controls: Search and Sort */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6 rounded-2xl border border-border bg-card p-3">
             <div className="flex-1">
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search projects, tech, descriptions"
                 aria-label="Search projects"
-                className="w-full rounded-none border border-border bg-card text-foreground placeholder-muted-foreground px-3 py-3 focus:outline-none focus:ring-2 focus:ring-[#d8f52b]"
+                className="w-full rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#d8f52b]"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -88,7 +88,7 @@ const Projects: React.FC = () => {
                 id="sortBy"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'featured' | 'title' | 'tech')}
-                 className="rounded-none border border-border bg-card text-foreground px-3 py-3 focus:outline-none hover:bg-secondary"
+                 className="flex-1 rounded-xl border border-border bg-background text-foreground px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#d8f52b] hover:bg-secondary sm:flex-none"
               >
                 <option value="featured">Featured</option>
                 <option value="title">Title A–Z</option>
@@ -97,12 +97,12 @@ const Projects: React.FC = () => {
             </div>
           </div>
           {/* Filter buttons */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
+          <div className="flex flex-wrap gap-2 mb-12">
             <Button
               variant={activeFilter === 'all' ? 'default' : 'outline'}
               size="sm"
               onClick={() => setActiveFilter('all')}
-               className={`flex items-center gap-2 ${activeFilter === 'all' ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-border text-muted-foreground hover:bg-secondary hover:text-foreground'}`}
+               className={`flex items-center gap-2 rounded-full ${activeFilter === 'all' ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-border text-muted-foreground hover:bg-secondary hover:text-foreground'}`}
             >
               <Filter className="h-4 w-4" />
               All Projects
@@ -113,7 +113,7 @@ const Projects: React.FC = () => {
                 variant={activeFilter === tech ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setActiveFilter(tech)}
-                 className={`transition-colors duration-200 ${activeFilter === tech ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-border text-muted-foreground hover:bg-secondary hover:text-foreground'}`}
+                 className={`rounded-full transition-colors duration-200 ${activeFilter === tech ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-border text-muted-foreground hover:bg-secondary hover:text-foreground'}`}
               >
                 {tech}
               </Button>
@@ -129,26 +129,26 @@ const Projects: React.FC = () => {
                 </h3>
                 <div className="section-rule" />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 mb-20">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-20">
                 {featuredProjects.map((project) => (
                   <Card 
                     key={project.id} 
-                    className="group overflow-hidden border border-border bg-card shadow-none hover:-translate-y-1 hover:border-[#b4d500] transition-all duration-300 rounded-none"
+                    className="group overflow-hidden rounded-2xl border border-border bg-card shadow-none transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#b4d500] hover:shadow-xl"
                   >
                     <div className="aspect-video overflow-hidden relative">
                       <img 
                         src={project.image} 
                         alt={project.title}
                         loading="lazy" decoding="async"
-                         className="w-full h-full object-cover grayscale-[35%] transition-transform duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
+                         className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                       />
-                         <Badge className="absolute top-3 right-3 bg-[#d8f52b] text-[#14202f] border-0 rounded-none mono-font text-[10px] uppercase">
+                         <Badge className="absolute top-4 right-4 bg-[#d8f52b] text-[#14202f] border-0 rounded-full mono-font text-[10px] uppercase">
                         <Star className="h-3 w-3 mr-1" />
                         Featured
                       </Badge>
                     </div>
-                    <CardContent className="p-8">
-                       <h3 className="display-font text-xl font-bold text-foreground mb-4 transition-colors duration-300">
+                    <CardContent className="p-6">
+                       <h3 className="display-font text-2xl font-bold tracking-tight text-foreground mb-3">
                         {project.title}
                       </h3>
                        <p className="text-muted-foreground mb-6 leading-relaxed line-clamp-3">
@@ -159,13 +159,13 @@ const Projects: React.FC = () => {
                           <Badge 
                             key={tech} 
                             variant="outline" 
-                             className="text-xs py-1 px-3 bg-secondary border-border text-muted-foreground rounded-none"
+                             className="text-xs py-1 px-3 bg-secondary border-border text-muted-foreground rounded-full"
                           >
                             {tech}
                           </Badge>
                         ))}
                          {project.technologies.length > 4 && (
-                           <Badge variant="outline" className="text-xs py-1 px-3 bg-secondary border-border text-muted-foreground rounded-none">
+                           <Badge variant="outline" className="text-xs py-1 px-3 bg-secondary border-border text-muted-foreground rounded-full">
                             +{project.technologies.length - 4}
                           </Badge>
                         )}
@@ -223,14 +223,14 @@ const Projects: React.FC = () => {
                 {otherProjects.map((project) => (
                   <Card 
                     key={project.id} 
-                    className="group overflow-hidden border border-border bg-card shadow-none hover:-translate-y-1 hover:border-[#b4d500] transition-all duration-300 rounded-none"
+                    className="group overflow-hidden rounded-2xl border border-border bg-card shadow-none transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#b4d500] hover:shadow-xl"
                   >
                     <div className="aspect-video overflow-hidden">
                       <img 
                         src={project.image} 
                         alt={project.title}
                         loading="lazy" decoding="async"
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                     </div>
                     <CardContent className="p-6">
@@ -245,13 +245,13 @@ const Projects: React.FC = () => {
                           <Badge 
                             key={tech} 
                             variant="outline" 
-                            className="text-xs py-1 px-2 bg-secondary border-border text-muted-foreground rounded-none"
+                            className="text-xs py-1 px-2 bg-secondary border-border text-muted-foreground rounded-full"
                           >
                             {tech}
                           </Badge>
                         ))}
                         {project.technologies.length > 3 && (
-                          <Badge variant="outline" className="text-xs py-1 px-2 bg-secondary border-border text-muted-foreground rounded-none">
+                          <Badge variant="outline" className="text-xs py-1 px-2 bg-secondary border-border text-muted-foreground rounded-full">
                             +{project.technologies.length - 3}
                           </Badge>
                         )}

@@ -71,12 +71,14 @@ describe('Header', () => {
 
     const menuButton = screen.getByLabelText('Open menu');
     expect(menuButton).toBeInTheDocument();
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false');
 
     // Open menu
     await user.click(menuButton);
 
     await waitFor(() => {
       expect(screen.getByLabelText('Close menu')).toBeInTheDocument();
+      expect(screen.getByLabelText('Close menu')).toHaveAttribute('aria-expanded', 'true');
     });
 
     // Close menu

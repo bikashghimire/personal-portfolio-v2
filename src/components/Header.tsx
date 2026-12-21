@@ -11,6 +11,7 @@ const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { t } = useTranslation();
+  const hasSolidHeader = isScrolled || isMenuOpen;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -77,14 +78,14 @@ const Header: React.FC = () => {
       {/* Backdrop overlay for mobile menu */}
       {isMenuOpen && (
         <div 
-          className="fixed inset-0 bg-black/50 dark:bg-white/20 z-40 lg:hidden"
+          className="fixed inset-0 bg-black/50 dark:bg-white/20 z-40 xl:hidden"
           onClick={() => setIsMenuOpen(false)}
           aria-hidden="true"
         />
       )}
       
       <header className={`fixed top-0 right-0 w-full z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
-        isScrolled || isMenuOpen
+         hasSolidHeader
           ? 'bg-white dark:bg-[#14202f] border-b border-[#14202f]/15 dark:border-[#f5f1e8]/15 shadow-[0_8px_24px_rgba(20,32,47,0.08)]'
           : 'bg-transparent bg-[#14202f] border-b border-[#f5f1e8]/10'
       }`}>
@@ -102,13 +103,13 @@ const Header: React.FC = () => {
               window.scrollTo({ top: 0, behavior: 'smooth' });
               setIsMenuOpen(false);
             }}
-            className={`display-font text-xl sm:text-2xl font-bold transition-colors cursor-pointer ${isScrolled ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'}`}
+            className={`display-font text-xl sm:text-2xl font-bold transition-colors cursor-pointer ${hasSolidHeader ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'}`}
           >
             {personalInfo.name}
           </button>
 
           {/* Desktop Navigation */}
-          <nav className={`hidden lg:flex items-center gap-1 rounded-full border px-2 py-1 ${isScrolled ? 'border-[#14202f]/10 bg-[#14202f]/[0.04] dark:border-[#f5f1e8]/15 dark:bg-[#f5f1e8]/[0.05]' : 'border-[#f5f1e8]/15 bg-[#f5f1e8]/[0.06]'}`}>
+          <nav className={`hidden xl:flex items-center gap-1 rounded-full border px-2 py-1 ${isScrolled ? 'border-[#14202f]/10 bg-[#14202f]/[0.04] dark:border-[#f5f1e8]/15 dark:bg-[#f5f1e8]/[0.05]' : 'border-[#f5f1e8]/15 bg-[#f5f1e8]/[0.06]'}`}>
             {navItems.map((item) => (
               <button
                 key={item.label}
@@ -122,7 +123,7 @@ const Header: React.FC = () => {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center space-x-3">
+          <div className="hidden xl:flex items-center space-x-3">
             <LanguageToggle className={isScrolled ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'} />
             <ThemeToggle className={isScrolled ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'} />
             <div className="w-px h-6 bg-[#14202f]/20 dark:bg-[#f5f1e8]/20"></div>
@@ -142,7 +143,7 @@ const Header: React.FC = () => {
                 variant="ghost" 
                 size="icon" 
                 asChild 
-                   className={`hover:bg-[#d8f52b]/10 hover:text-[#d8f52b] border border-transparent hover:border-[#d8f52b]/40 rounded-full transition-colors ${isScrolled ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'}`}
+                    className={`hidden 2xl:inline-flex hover:bg-[#d8f52b]/10 hover:text-[#d8f52b] border border-transparent hover:border-[#d8f52b]/40 rounded-full transition-colors ${isScrolled ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'}`}
               >
                 <a href={social.href} target={social.href.startsWith('mailto:') ? undefined : '_blank'} rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'} aria-label={social.label}>
                   <social.icon className="h-5 w-5" aria-hidden="true" />
@@ -152,15 +153,17 @@ const Header: React.FC = () => {
           </div>
 
           {/* Mobile Actions - Fixed spacing and accessibility */}
-          <div className="lg:hidden flex items-center space-x-2">
-             <LanguageToggle className={isScrolled ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'} />
-             <ThemeToggle className={isScrolled ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'} />
+          <div className="xl:hidden flex items-center space-x-2">
+             <LanguageToggle className={hasSolidHeader ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'} />
+             <ThemeToggle className={hasSolidHeader ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'} />
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className={`hover:text-[#d8f52b] transition-colors w-10 h-10 flex items-center justify-center ${isScrolled ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'}`}
+                className={`hover:text-[#d8f52b] transition-colors w-10 h-10 flex items-center justify-center ${hasSolidHeader ? 'text-[#14202f] dark:text-[#f5f1e8]' : 'text-[#f5f1e8]'}`}
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-navigation"
             >
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
@@ -168,9 +171,9 @@ const Header: React.FC = () => {
         </div>
 
         {/* Mobile Navigation Menu - Improved spacing and animation */}
-        <div className={`lg:hidden transition-all duration-300 ease-in-out ${
+        <div id="mobile-navigation" className={`xl:hidden transition-all duration-300 ease-in-out ${
           isMenuOpen 
-            ? 'max-h-96 opacity-100 visible' 
+            ? 'max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-5rem)] overflow-y-auto opacity-100 visible'
             : 'max-h-0 opacity-0 invisible overflow-hidden'
         }`}>
            <nav className="py-4 border-t border-[#f5f1e8]/15 bg-[#14202f]">
@@ -197,7 +200,7 @@ const Header: React.FC = () => {
                     variant="ghost" 
                     size="icon" 
                     asChild 
-                    className="text-foreground w-12 h-12 rounded-full hover:bg-secondary border border-transparent hover:border-border transition-colors"
+                    className="text-[#f5f1e8] w-12 h-12 rounded-full hover:bg-[#f5f1e8]/10 hover:text-[#d8f52b] border border-transparent hover:border-[#f5f1e8]/20 transition-colors"
                   >
                     <a 
                       href={social.href} 
