@@ -65,11 +65,11 @@ describe('Hero', () => {
     expect(locationBadges.length).toBeGreaterThan(0);
   });
 
-  it('renders tagline', () => {
+  it('renders a specific introduction', () => {
     customRender(<Hero />);
 
     expect(
-      screen.getByText('Enterprise design systems, product development, and AI-augmented engineering'),
+      screen.getByText('I build reusable design systems and product interfaces that help teams deliver consistent experiences.'),
     ).toBeInTheDocument();
   });
 
@@ -78,40 +78,31 @@ describe('Hero', () => {
 
     // Check for button text content (buttons might be rendered as different elements)
     // Use getAllByText since responsive design shows different text on different screen sizes
-    const discoverButtons = screen.getAllByText(/Discover My Journey|Learn More/);
+    const discoverButtons = screen.getAllByText('View selected work');
     const downloadButtons = screen.getAllByText(/Download Resume|Resume/);
     expect(discoverButtons.length).toBeGreaterThan(0);
     expect(downloadButtons.length).toBeGreaterThan(0);
   });
 
-  it('scrolls to about section when discover journey button is clicked', async () => {
+  it('scrolls to projects when the selected work button is clicked', async () => {
     const user = userEvent.setup();
     const scrollIntoViewSpy = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoViewSpy;
 
-    // Create a mock element for the about section
-    const aboutSection = document.createElement('div');
-    aboutSection.id = 'about';
-    document.body.appendChild(aboutSection);
+    const projectsSection = document.createElement('div');
+    projectsSection.id = 'projects';
+    document.body.appendChild(projectsSection);
 
     customRender(<Hero />);
 
-    // Get all buttons and find the discover button by role
-    const buttons = screen.getAllByRole('button');
-    const discoverButton = buttons.find(button => 
-      button.textContent?.includes('Discover') || button.textContent?.includes('Learn')
-    );
-    
-    expect(discoverButton).toBeDefined();
-    if (discoverButton) {
-      await user.click(discoverButton);
-    }
+    await user.click(screen.getByRole('button', { name: 'View selected work' }));
 
     await waitFor(() => {
       expect(scrollIntoViewSpy).toHaveBeenCalledWith({ behavior: 'smooth' });
     });
 
-    document.body.removeChild(aboutSection);
+    expect(scrollIntoViewSpy.mock.instances[0]).toBe(projectsSection);
+    document.body.removeChild(projectsSection);
   });
 
   it('renders a downloadable resume link', () => {
@@ -122,10 +113,7 @@ describe('Hero', () => {
   it('renders scroll indicator', () => {
     customRender(<Hero />);
 
-    // The scroll indicator is a button with an arrow down icon
-    // Check for buttons - there should be at least 2 (discover, download, scroll indicator)
-    const buttons = screen.getAllByRole('button');
-    expect(buttons.length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByRole('button', { name: 'Scroll to selected work' })).toBeInTheDocument();
   });
 
   it('initializes canvas animation', () => {

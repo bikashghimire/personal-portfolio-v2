@@ -24,6 +24,9 @@ const translations = {
     'hero.learnMore': 'Learn More',
     'hero.downloadResume': 'Download Resume',
     'hero.resume': 'Resume',
+    'hero.viewWork': 'View selected work',
+    'hero.introduction': 'I build reusable design systems and product interfaces that help teams deliver consistent experiences.',
+    'hero.scrollToWork': 'Scroll to selected work',
     // About translations
     'about.title': 'About Me',
     'about.subtitle': 'Developer expertise on building scalable, modern UIs using clean architecture and strong design system principles',
@@ -79,6 +82,9 @@ const translations = {
     'hero.learnMore': 'Lue Lisää',
     'hero.downloadResume': 'Lataa CV',
     'hero.resume': 'CV',
+    'hero.viewWork': 'Tutustu projekteihin',
+    'hero.introduction': 'Rakennan uudelleenkäytettäviä design-järjestelmiä ja käyttöliittymiä, jotka auttavat tiimejä luomaan yhtenäisiä käyttökokemuksia.',
+    'hero.scrollToWork': 'Siirry projekteihin',
     // About translations
     'about.title': 'Tietoja Minusta',
     'about.subtitle': 'Kehittäjä, joka on erikoistunut skaalautuvien, modernien käyttöliittymien rakentamiseen puhtaan arkkitehtuurin ja vahvojen suunnittelujärjestelmien periaatteiden avulla',

@@ -166,7 +166,24 @@ export const publications = [
   "AI-Driven Design Systems: Enhancing Efficiency, Consistency, and Collaboration with Azure OpenAI: A Case Study of Modes (Metso Design System)"
 ];
 
-export const projects = [
+interface Project {
+  id: number;
+  title: string;
+  description: string;
+  technologies: string[];
+  image: string;
+  github: string;
+  demo: string;
+  featured: boolean;
+  caseStudy?: {
+    challenge: string;
+    contribution: string;
+    outcome: string;
+    research?: { label: string; url: string };
+  };
+}
+
+export const projects: Project[] = [
 
   {
     id: 1,
@@ -176,7 +193,12 @@ export const projects = [
     image: dsuiImage,
     github: "https://github.com/Metso/dsui",
     demo: "https://modes-react.mogroup.com/?path=/story/overview-introduction--page",
-    featured: true
+    featured: true,
+    caseStudy: {
+      challenge: "Make the Metso Design System's designs, styling, and tokens reusable in React applications.",
+      contribution: "Contributed to the React component library as part of Metso's design system team, working on reusable UI patterns, accessibility, automated testing, and releases.",
+      outcome: "The library helped product teams use shared design system patterns. Across Metso's component libraries, releases exceeded 100,000 npm downloads."
+    }
   },
   {
     id: 2,
@@ -186,7 +208,13 @@ export const projects = [
     image: modesUiImage,
     github: "https://github.com/Metso/modes-ui",
     demo: "https://modes-web.metso.com/",
-    featured: true
+    featured: true,
+    caseStudy: {
+      challenge: "Provide a shared component library that product teams can use across different frameworks.",
+      contribution: "Contributed to Metso's design system libraries, including a Lit and TypeScript web component library with components ranging from data visualizations to rich text editing. My master's research also explored integrating Azure OpenAI into the framework-agnostic design system documentation.",
+      outcome: "Modes UI is used internally across most digital projects at Metso. Across Metso's component libraries, releases exceeded 100,000 npm downloads.",
+      research: { label: "Read the published master's thesis", url: "https://www.doria.fi/handle/10024/193043" }
+    }
   },
   {
     id: 3,
@@ -207,7 +235,7 @@ export const projects = [
     image: visionboardImage,
     github: "https://github.com/bikashghimire/visionboard-shadcn",
     demo: "https://visionboard-shadcn.vercel.app/",
-    featured: true
+    featured: false
   },
   {
       id: 5,
@@ -217,7 +245,7 @@ export const projects = [
     image: waveOfFlavorsImage,
     github: "https://github.com/bikashghimire/wave-of-flavors",
     demo: "https://www.waveofflavors.fi/",
-    featured: true
+    featured: false
   },
   {
       id: 6,
@@ -227,7 +255,7 @@ export const projects = [
     image: dashboardImage,
     github: "https://github.com/bikashghimire/bikashpress-ui",
     demo: "https://bikashpress-ui.vercel.app/",
-    featured: true
+    featured: false
   },
   {
     id: 7,
@@ -237,7 +265,7 @@ export const projects = [
     image: dreamDoorsImage,
     github: "https://github.com/bikashghimire/dream-doors-oman",
     demo: "https://dream-doors-oman.vercel.app/",
-    featured: true
+    featured: false
   },
   {
       id: 8,
@@ -267,7 +295,7 @@ export const projects = [
     image: "https://images.pexels.com/photos/1118873/pexels-photo-1118873.jpeg?auto=compress&cs=tinysrgb&w=800",
     github: "https://github.com/bikashghimire/nordevi-tech",
     demo: "https://www.nordevi.tech/",
-    featured: true
+    featured: false
   },
   {
     id: 11,
@@ -327,7 +355,7 @@ export const projects = [
     image: nordeviAcademyImage,
     github: "https://github.com/bikashghimire/nordevi-academy",
     demo: "https://nordevi-academy.vercel.app/",
-    featured: true
+    featured: false
   },
   {
     id: 17,
@@ -337,7 +365,7 @@ export const projects = [
     image: "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=800",
     github: "https://github.com/bikashghimire/norddesign",
     demo: "https://github.com/bikashghimire/design-system-consultancy",
-    featured: true
+    featured: false
   },
   {
     id: 18,
@@ -357,7 +385,7 @@ export const projects = [
     image: omMuktinathDentalHomeImage,
     github:"https://github.com/bikashghimire/muktinath-dental-clinic-website",
     demo: "https://www.ommuktinathdentalhome.com/",
-    featured: true
+    featured: false
   }
 ];
 

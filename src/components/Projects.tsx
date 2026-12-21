@@ -1,7 +1,8 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { ExternalLink, Star, Filter, Github } from 'lucide-react';
 import { projects } from '@/data/portfolio';
 
@@ -10,6 +11,7 @@ const Projects: React.FC = () => {
   const [openCaseStudyId, setOpenCaseStudyId] = useState<number | null>(null);
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<'featured' | 'title' | 'tech'>('featured');
+  const caseStudyTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   // Get all unique technologies for filtering
   const allTechnologies = useMemo(() => {
@@ -55,19 +57,7 @@ const Projects: React.FC = () => {
   const featuredProjects = filteredProjects.filter(p => p.featured);
   const otherProjects = filteredProjects.filter(p => !p.featured);
 
-  useEffect(() => {
-    if (openCaseStudyId === null) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpenCaseStudyId(null);
-    };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.addEventListener('keydown', closeOnEscape);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', closeOnEscape);
-    };
-  }, [openCaseStudyId]);
+  const openProject = projects.find(project => project.id === openCaseStudyId);
 
   return (
     <section id="projects" className="py-24 sm:py-28 lg:py-36 paper-section">
@@ -75,7 +65,7 @@ const Projects: React.FC = () => {
         <div className="max-w-6xl mx-auto">
           {/* Section header */}
           <div className="mb-16 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <div><p className="section-kicker mb-4">04 / Selected signals</p><h2 className="display-font text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.06em] text-foreground">
+            <div><p className="section-kicker mb-4">Selected signals</p><h2 className="display-font text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.06em] text-foreground">
               Featured Work
             </h2></div><p className="text-base sm:text-lg text-muted-foreground max-w-md lg:text-right">
               A curated selection of projects showcasing innovation and technical excellence
@@ -205,10 +195,13 @@ const Projects: React.FC = () => {
                         <Button
                           size="sm"
                         variant="outline"
-                        onClick={() => setOpenCaseStudyId(project.id as number)}
+                         onClick={(event) => {
+                           caseStudyTriggerRef.current = event.currentTarget;
+                           setOpenCaseStudyId(project.id);
+                         }}
                          className="py-2.5 px-4 border-border text-foreground hover:bg-secondary rounded-none"
                       >
-                        Case Study
+                        {project.caseStudy ? 'Case Study' : 'Project Details'}
                        </Button>
                       </div>
                     </CardContent>
@@ -223,7 +216,7 @@ const Projects: React.FC = () => {
               <div className="text-center mb-12">
                 <h3 className="display-font text-2xl sm:text-3xl font-bold mb-4 text-foreground">More Projects</h3>
                 <p className="text-muted-foreground text-lg">
-                  Additional experiments and learning projects
+                  More product work, client projects, and experiments
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -288,10 +281,13 @@ const Projects: React.FC = () => {
                         <Button
                           size="sm"
                           variant="outline"
-                          onClick={() => setOpenCaseStudyId(project.id as number)}
+                          onClick={(event) => {
+                            caseStudyTriggerRef.current = event.currentTarget;
+                            setOpenCaseStudyId(project.id);
+                          }}
                           className="py-2 px-3 text-xs border-border text-foreground hover:bg-secondary rounded-none"
                         >
-                          Case Study
+                          {project.caseStudy ? 'Case Study' : 'Project Details'}
                         </Button>
                       </div>
                     </CardContent>
@@ -311,36 +307,41 @@ const Projects: React.FC = () => {
               </Button>
             </div>
           )}
-          {openCaseStudyId !== null && (
-             <div className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="case-study-title">
-               <button type="button" aria-label="Close case study" className="absolute inset-0 bg-black/60 dark:bg-white/20 cursor-default" onClick={() => setOpenCaseStudyId(null)} />
-               <div className="relative z-10 max-h-[85vh] overflow-y-auto max-w-2xl w-[92%] sm:w-[85%] bg-card text-card-foreground border border-border rounded-none shadow-xl p-6">
-                {(() => {
-                  const project = projects.find(p => (p.id as number) === openCaseStudyId);
-                  if (!project) return null;
-                  return (
-                    <div>
-                        <h3 id="case-study-title" className="display-font text-2xl font-bold mb-2 text-card-foreground">{project.title}</h3>
-                       <p className="text-muted-foreground mb-4">{project.description}</p>
-                       <div className="text-sm text-muted-foreground mb-4">
-                        <span className="font-semibold">Technologies: </span>
-                        {project.technologies.join(', ')}
-                      </div>
-                      <div className="flex gap-3">
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
-                        {project.demo && (
-                          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="underline">Live Demo</a>
-                        )}
-                      </div>
-                      <div className="mt-6 flex justify-end">
-                       <Button onClick={() => setOpenCaseStudyId(null)} className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none">Close</Button>
-                      </div>
-                    </div>
-                  );
-                })()}
-              </div>
-            </div>
-          )}
+          <Dialog open={openCaseStudyId !== null} onOpenChange={(open) => { if (!open) setOpenCaseStudyId(null); }}>
+            {openProject && (
+              <DialogContent
+                className="block max-h-[85vh] overflow-y-auto max-w-2xl w-[92%] sm:w-[85%] bg-card text-card-foreground border-border rounded-none sm:rounded-none p-6"
+                onCloseAutoFocus={(event) => {
+                  event.preventDefault();
+                  caseStudyTriggerRef.current?.focus();
+                }}
+              >
+                <DialogTitle className="display-font text-2xl font-bold mb-2 pr-6 text-card-foreground">{openProject.title}</DialogTitle>
+                <DialogDescription className="text-base text-muted-foreground mb-4">{openProject.description}</DialogDescription>
+                {openProject.caseStudy && (
+                  <div className="space-y-5 border-y border-border py-5 mb-5">
+                    <div><h4 className="mono-font text-xs uppercase tracking-wider text-foreground mb-2">The challenge</h4><p className="text-muted-foreground leading-relaxed">{openProject.caseStudy.challenge}</p></div>
+                    <div><h4 className="mono-font text-xs uppercase tracking-wider text-foreground mb-2">My contribution</h4><p className="text-muted-foreground leading-relaxed">{openProject.caseStudy.contribution}</p></div>
+                    <div><h4 className="mono-font text-xs uppercase tracking-wider text-foreground mb-2">Outcome</h4><p className="text-muted-foreground leading-relaxed">{openProject.caseStudy.outcome}</p></div>
+                    {openProject.caseStudy.research && <a href={openProject.caseStudy.research.url} target="_blank" rel="noopener noreferrer" className="inline-block text-foreground underline underline-offset-4">{openProject.caseStudy.research.label}</a>}
+                  </div>
+                )}
+                <div className="text-sm text-muted-foreground mb-4">
+                  <span className="font-semibold">Technologies: </span>
+                  {openProject.technologies.join(', ')}
+                </div>
+                <div className="flex gap-3">
+                  <a href={openProject.github} target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
+                  {openProject.demo && (
+                    <a href={openProject.demo} target="_blank" rel="noopener noreferrer" className="underline">Live Demo</a>
+                  )}
+                </div>
+                <div className="mt-6 flex justify-end">
+                  <Button onClick={() => setOpenCaseStudyId(null)} className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none">Close</Button>
+                </div>
+              </DialogContent>
+            )}
+          </Dialog>
         </div>
       </div>
     </section>

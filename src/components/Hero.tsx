@@ -11,8 +11,8 @@ const Hero: React.FC = () => {
   const { t } = useTranslation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const scrollToAbout = () => {
-    const element = document.querySelector('#about');
+  const scrollToProjects = () => {
+    const element = document.querySelector('#projects');
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
@@ -93,20 +93,15 @@ const Hero: React.FC = () => {
               <span className="sr-only">Full Stack Product Engineer</span>
             </div>
             <p className="max-w-2xl text-lg sm:text-xl md:text-2xl text-[#c0c7ce] mb-10 leading-relaxed animate-fade-in delay-300">
-              <span className="sr-only">{personalInfo.tagline}</span><span aria-hidden="true">{personalInfo.tagline}. <span className="text-[#f5f1e8]">I turn complex product problems into clear, durable interfaces.</span></span>
+              {t('hero.introduction')}
             </p>
             <div className="flex flex-col xs:flex-row gap-4 items-start animate-scale-in delay-500">
           <Button
             size="lg"
-            onClick={scrollToAbout}
+            onClick={scrollToProjects}
             className={`group w-full xs:w-auto px-7 py-6 text-base font-bold rounded-none transition-all duration-300 ${ACCENT}`}
           >
-            <span className="hidden sm:inline group-hover:translate-x-1 transition-transform duration-300">
-              {t('hero.discoverJourney')}
-            </span>
-            <span className="sm:hidden group-hover:translate-x-1 transition-transform duration-300">
-              {t('hero.learnMore')}
-            </span>
+            <span className="group-hover:translate-x-1 transition-transform duration-300">{t('hero.viewWork')}</span>
           </Button>
           <Button
             size="lg"
@@ -141,7 +136,8 @@ const Hero: React.FC = () => {
           <Button
             variant="ghost"
             size="icon"
-            onClick={scrollToAbout}
+            onClick={scrollToProjects}
+            aria-label={t('hero.scrollToWork')}
             className="group rounded-full text-[#d8f52b] hover:bg-[#d8f52b]/10 w-10 h-10"
           >
             <ArrowDown className="h-5 w-5 group-hover:translate-y-1 transition-transform duration-300" />

@@ -56,12 +56,12 @@ function App() {
           <Header />
           <main>
             <Hero />
+            <Projects />
             <Skills />
             <About />
             <Experience />
             <Education />
             <Certifications />
-            <Projects />
             <Contact />
           </main>
           <Footer />

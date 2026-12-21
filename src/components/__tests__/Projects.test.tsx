@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Projects from '../Projects';
 import { render as customRender } from '@/test/utils/test-utils';
@@ -16,6 +16,12 @@ vi.mock('@/data/portfolio', () => ({
       github: 'https://github.com/test/project1',
       demo: 'https://demo.com/project1',
       image: '/project1.png',
+      caseStudy: {
+        challenge: 'A shared design challenge',
+        contribution: 'A specific contribution',
+        outcome: 'A documented outcome',
+        research: { label: 'Read the research', url: 'https://example.com/research' },
+      },
     },
     {
       id: 2,
@@ -155,6 +161,28 @@ describe('Projects', () => {
     }
   });
 
+  it('shows the challenge, contribution, outcome and research in a case study', async () => {
+    const user = userEvent.setup();
+    customRender(<Projects />);
+
+    await user.click(screen.getByRole('button', { name: 'Case Study' }));
+    const dialog = within(screen.getByRole('dialog'));
+    expect(dialog.getByText('A shared design challenge')).toBeInTheDocument();
+    expect(dialog.getByText('A specific contribution')).toBeInTheDocument();
+    expect(dialog.getByText('A documented outcome')).toBeInTheDocument();
+    expect(dialog.getByRole('link', { name: 'Read the research' })).toHaveAttribute('href', 'https://example.com/research');
+  });
+
+  it('uses a details view for projects without a case study', async () => {
+    const user = userEvent.setup();
+    customRender(<Projects />);
+
+    await user.click(screen.getByRole('button', { name: 'Project Details' }));
+    const dialog = within(screen.getByRole('dialog'));
+    expect(dialog.getByText('Regular Project')).toBeInTheDocument();
+    expect(dialog.queryByText('The challenge')).not.toBeInTheDocument();
+  });
+
   it('closes case study modal when close button is clicked', async () => {
     const user = userEvent.setup();
     customRender(<Projects />);
@@ -168,11 +196,11 @@ describe('Projects', () => {
       await user.click(caseStudyButtons[0]);
 
       await waitFor(() => {
-        const closeButton = screen.getByText('Close');
+        const closeButton = screen.getByText('Close', { selector: 'button' });
         expect(closeButton).toBeInTheDocument();
       });
 
-      const closeButton = screen.getByText('Close');
+      const closeButton = screen.getByText('Close', { selector: 'button' });
       await user.click(closeButton);
 
       await waitFor(() => {
@@ -185,11 +213,14 @@ describe('Projects', () => {
     const user = userEvent.setup();
     customRender(<Projects />);
 
-    await user.click(screen.getAllByText('Case Study')[0]);
+    const trigger = screen.getByRole('button', { name: 'Case Study' });
+    await user.click(trigger);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('dialog').contains(document.activeElement)).toBe(true);
 
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
   });
 
   it('renders project links with correct attributes', () => {
