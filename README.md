@@ -115,12 +115,12 @@ LanguageProvider
     ├── SEO
     ├── Header
     ├── Hero
+    ├── Projects
     ├── Skills
     ├── About
     ├── Experience
     ├── Education
     ├── Certifications
-    ├── Projects
     ├── Contact
     ├── Footer
     └── Chatbot

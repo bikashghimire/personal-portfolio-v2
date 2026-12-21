@@ -16,4 +16,15 @@ describe('chatbot engine', () => {
     expect(processMessage("What's his education?").text).toContain("education");
     expect(processMessage('How can I contact him?').text).toContain('reach Bikash');
   });
+
+  it('uses documented achievements without asserting an unsupported award', () => {
+    const achievements = processMessage('What are his achievements?').text;
+    expect(achievements).toContain('five tools end to end');
+    expect(achievements).toContain('100,000+ npm downloads');
+    expect(achievements).not.toContain('Innovation Award');
+    expect(processMessage('Tell me about his achievements').text).toContain('five tools end to end');
+    const designSystems = processMessage('Tell me about design systems').text;
+    expect(designSystems).toContain('100,000+ npm downloads');
+    expect(designSystems).not.toContain('Innovation Award');
+  });
 });

@@ -74,6 +74,11 @@ describe('App', () => {
     expect(screen.getByTestId('footer')).toBeInTheDocument();
   });
 
+  it('places selected work immediately after the hero', () => {
+    render(<App />);
+    expect(screen.getByTestId('hero').nextElementSibling).toBe(screen.getByTestId('projects'));
+  });
+
   it('shows scroll to top button when scrolled down', async () => {
     render(<App />);
 

@@ -12,6 +12,7 @@ const TestComponent = () => {
     <div>
       <div data-testid="language">{language}</div>
       <div data-testid="translation">{t('nav.about')}</div>
+      <div data-testid="education-summary">{t('about.description4')}</div>
       <button onClick={() => setLanguage('en')}>Set English</button>
       <button onClick={() => setLanguage('fi')}>Set Finnish</button>
     </div>
@@ -54,6 +55,7 @@ describe('LanguageContext', () => {
 
     expect(screen.getByTestId('language')).toHaveTextContent('fi');
     expect(screen.getByTestId('translation')).toHaveTextContent('Tietoja');
+    expect(screen.getByTestId('education-summary')).toHaveTextContent('Suoritin tietotekniikan maisterin tutkinnon');
   });
 
   it('changes language back to English', async () => {
